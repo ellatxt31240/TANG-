@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Georgia", "STZhongsong", "华文中宋", serif;
+  --color-brand-primary: #065f46; /* Emerald Green */
+  --color-brand-soft: #ecfdf5;
+}
+
+@layer base {
+  body {
+    @apply font-serif bg-[#fafaf9] text-stone-900 selection:bg-brand-primary selection:text-white;
+  }
+}
+
+.heading-font {
+  @apply font-serif tracking-tight;
+}
