@@ -199,29 +199,31 @@ export default function App() {
                 points: [
                   "负责 MovieBox 在东南亚、中东及非洲市场的短视频运营，结合平台推荐机制与用户偏好优化选题和剪辑，TikTok、Instagram 和 Facebook 跨平台预估播放量达 200 万次。",
                   "分析印度尼西亚、菲律宾及伊拉克用户的观影习惯与内容偏好，将不同市场的需求差异转化为本地化选题和分发策略。",
-                  "参与 TikTok、Instagram、Facebook 及 YouTube 跨平台 UGC 活动策划与执行，优化创意素材分发和本地化运营流程，促进用户参与和社区留存。"
+                  "参与 TikTok、Instagram、Facebook 及 YouTube 跨平台用户创作活动策划与执行，优化创意素材分发和本地化运营流程，促进用户参与和社区留存。"
                 ],
                 tags: ["海外市场洞察", "用户行为分析", "内容本地化", "跨平台运营"]
               },
               {
                 company: "南方国际传播中心",
-                role: "编辑部（IP Guangdong 频道）实习生",
+                role: "海外媒体运营实习生（IP Guangdong 频道）",
                 date: "2026.01 - 2026.04",
                 points: [
-                  "负责公众号选题策划与排版，承担中英文文案撰写与翻译工作。",
-                  "制作海外传播短视频，TikTok 累计播放量突破 67K+，显著提升账号互动。",
-                  "在对外传播语境下优化表达逻辑，确保内容符合国际传播规律。"
-                ]
+                  "围绕广东文化与科技策划双语专题，负责公众号稿件的撰写、编译与排版，结合海外受众的阅读习惯调整报道切入点。",
+                  "为 TikTok、Instagram 和 Facebook 制作本地化短视频。文化专题累计曝光超过 10 万次，城市公共服务机器人相关报道累计播放超过 26 万次。",
+                  "分析海外用户对中国科技类短视频的互动反馈，以深圳机器人交警为例，探究日常公共服务场景如何影响海外受众对城市科技形象的理解。"
+                ],
+                tags: ["海外受众分析", "双语内容策划", "短视频本地化", "城市形象传播"]
               },
               {
                 company: "广东电网有限责任公司新闻中心",
-                role: "网络部实习生",
+                role: "网络传播实习生",
                 date: "2024.07 - 2024.08",
                 points: [
-                  "独立负责公众号推文全流程，撰写用电负荷创新高专题，浏览量过万。",
-                  "剪辑制作主题短视频，作为官方视频号图文内容的重要视频补充。",
-                  "输出多个内容创意，其中 1 个创意被成功采纳并执行。"
-                ]
+                  "独立完成微信公众号专题的选题、撰稿与排版。围绕用电负荷创新高，将电力负荷数据转化为公众易于理解的信息图，专题阅读量超过 1 万次。",
+                  "为官方视频号撰写新闻短视频脚本并负责后期剪辑，将供电服务的重要进展改编为短视频，与公众号图文报道配合发布。",
+                  "参与新媒体选题策划，提出多项内容创意，其中一项获采纳并落地。"
+                ],
+                tags: ["数据可视化", "科普写作", "公众号运营", "视频脚本与剪辑"]
               }
             ].map((exp, index) => (
               <motion.div 
@@ -252,31 +254,18 @@ export default function App() {
         {/* Projects */}
         <section id="projects" className="space-y-8">
           <SectionHeading icon={Award}>项目经历</SectionHeading>
-          {papers.map(paper => (
-            <motion.article key={paper.title} {...fadeIn} className="mb-6 rounded-[2.5rem] border border-stone-200 bg-white p-7 md:p-12">
-              <div className="flex flex-wrap justify-between gap-2 text-sm text-brand-primary">
-                <strong>{paper.meta}</strong><span>{paper.date}</span>
-              </div>
-              <h3 className="mt-4 text-2xl md:text-3xl leading-snug font-bold">{paper.title}</h3>
-              <p className="mt-6 text-lg font-medium">{paper.question}</p>
-              <p className="mt-3 leading-relaxed text-stone-600">{paper.method}</p>
-              <p className="mt-3 leading-relaxed text-stone-600">{paper.result}</p>
-              <Tags items={paper.tags} />
-            </motion.article>
-          ))}
           <motion.div 
             {...fadeIn}
             className="group relative bg-[#1c1917] text-white p-8 md:p-12 rounded-[2.5rem] overflow-hidden"
           >
             <div className="relative z-10 space-y-6">
-              <div className="flex justify-between items-start">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-brand-primary/80">National Competition</span>
-                  <h3 className="text-3xl font-serif mt-2">第十届中国数据新闻大赛</h3>
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-5 py-2 text-xl font-bold tracking-wider text-amber-950">
+                  <Award className="h-6 w-6" aria-hidden="true" /> 国家一等奖
                 </div>
-                <Award className="w-12 h-12 text-brand-primary opacity-50" />
+                <h3 className="mt-5 text-3xl md:text-4xl font-bold leading-snug">第十届中国数据新闻大赛</h3>
               </div>
-              <p className="text-stone-400 max-w-2xl leading-relaxed">
+              <p className="text-stone-200 max-w-2xl leading-relaxed">
                 围绕中国城市公共文化资源分配问题，采集、清洗并标准化 20 余座重点城市的公开统计数据，构建五维评价指标体系，揭示数字文化资源分配中的区域差异。独立完成前端 HTML 开发，并借助 AI 优化页面布局，将复杂数据转化为交互式可视化新闻作品。
               </p>
               <div className="flex flex-wrap gap-4 pt-4 items-center">
@@ -285,9 +274,6 @@ export default function App() {
                 </span>
                 <span className="flex items-center gap-2 text-sm bg-white/10 px-4 py-2 rounded-full">
                   <Code className="w-4 h-4" /> 前端开发
-                </span>
-                <span className="flex items-center gap-2 text-sm border border-brand-primary text-brand-primary px-4 py-2 rounded-full">
-                  国家级一等奖
                 </span>
                 <a 
                   href="https://www.smartsowo.com/smartsowoapi/sw-api-uploaded/note/textarea-imgs/20251106213831.html"
@@ -301,17 +287,29 @@ export default function App() {
             </div>
             <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-primary/10 to-transparent pointer-events-none" />
           </motion.div>
+          {papers.map(paper => (
+            <motion.article key={paper.title} {...fadeIn} className="mb-6 rounded-[2.5rem] border border-stone-200 bg-white p-7 md:p-12">
+              <div className="flex flex-wrap justify-between gap-2 text-sm text-brand-primary">
+                <strong>{paper.meta}</strong><span>{paper.date}</span>
+              </div>
+              <h3 className="mt-4 text-2xl md:text-3xl leading-snug font-bold">{paper.title}</h3>
+              <p className="mt-6 text-lg font-medium">{paper.question}</p>
+              <p className="mt-3 leading-relaxed text-stone-600">{paper.method}</p>
+              <p className="mt-3 leading-relaxed text-stone-600">{paper.result}</p>
+              <Tags items={paper.tags} />
+            </motion.article>
+          ))}
         </section>
 
         {/* Skills */}
         <section id="skills" className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <motion.div {...fadeIn}>
-            <SectionHeading icon={Layout}>技能 & 专长</SectionHeading>
+            <SectionHeading icon={Layout}>技能与专长</SectionHeading>
             <div className="space-y-6">
               {[
                 { icon: ChartColumn, label: "数据分析", tools: "SPSS、PROCESS、Power BI" },
                 { icon: Sparkles, label: "AI 应用", tools: "AI 辅助内容创作、AI 辅助网页开发" },
-                { icon: Video, label: "视觉与内容制作", tools: "Premiere Pro、DaVinci Resolve、剪映专业版、Canva、秀米" },
+                { icon: Video, label: "视觉与内容制作", tools: "Premiere Pro、达芬奇、剪映专业版、可画、秀米" },
                 { icon: Code, label: "前端开发", tools: "HTML、CSS 基础" }
               ].map(({ icon: Icon, label, tools }) => (
                 <div key={label} className="flex gap-4">
@@ -330,16 +328,16 @@ export default function App() {
             <div className="space-y-6">
               <div className="space-y-4">
                 <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                  <span className="text-stone-700">IELTS (雅思)</span>
+                  <span className="text-stone-700">雅思</span>
                   <span className="font-serif font-bold text-stone-900 text-xl">7.5</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                  <span className="text-stone-700">English CET-6</span>
-                  <span className="text-stone-400 uppercase text-xs tracking-tighter">Certified</span>
+                  <span className="text-stone-700">大学英语六级</span>
+                  <span className="text-stone-400 uppercase text-xs tracking-tighter">已通过</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                  <span className="text-stone-700">English CET-4</span>
-                  <span className="text-stone-400 uppercase text-xs tracking-tighter">Certified</span>
+                  <span className="text-stone-700">大学英语四级</span>
+                  <span className="text-stone-400 uppercase text-xs tracking-tighter">已通过</span>
                 </div>
               </div>
             </div>
@@ -351,7 +349,7 @@ export default function App() {
       <footer className="bg-stone-100 border-t border-stone-200 py-12 px-6 text-center">
         <div className="max-w-5xl mx-auto text-stone-500 text-sm">
           <p className="font-serif font-bold text-stone-800 text-lg">汤新桐 / Tang Xintong</p>
-          <p className="mt-1">© 2026 Personal Portfolio. All rights reserved.</p>
+          <p className="mt-1">© 2026 汤新桐个人作品集 · 保留所有权利</p>
         </div>
       </footer>
     </div>
