@@ -15,7 +15,7 @@ import {
   ExternalLink,
   Code,
   Layout,
-  Video
+  Video, ChartColumn, Sparkles
 } from "lucide-react";
 
 const fadeIn = {
@@ -35,17 +35,44 @@ const SectionHeading = ({ children, icon: Icon }: { children: React.ReactNode, i
   </motion.div>
 );
 
+function Tags({ items }: { items: string[] }) {
+  return (
+    <div className="mt-5 flex flex-wrap gap-2">
+      {items.map(item => <span key={item} className="rounded-full bg-brand-soft px-3 py-1 text-sm text-brand-primary">{item}</span>)}
+    </div>
+  );
+}
+
+const papers = [
+  {
+    title: "AI 披露的可信度代价：广告诉求类型的调节作用",
+    meta: "第 112 届美国传播学会（NCA）年会 · 会议论文录用｜第二作者",
+    date: "2026.11 · 美国新奥尔良",
+    question: "当消费者得知广告由 AI 生成时，他们是否仍然愿意相信广告所传递的信息？",
+    method: "参与设计 2×2 组间实验，将 182 名参与者分为四组，比较有无 AI 标签、情感型与理性型广告诉求对消费者反应的影响。",
+    result: "主导数据分析，使用 SPSS 与 PROCESS 进行多元方差分析、中介效应及调节中介效应检验。在情感型广告中，标注 AI 生成显著降低了受众对广告可信度的评价。在理性型广告中，这一效应未达到统计显著水平。研究为品牌评估不同广告场景下的 AI 披露效果提供了参考。",
+    tags: ["SPSS", "PROCESS", "实验设计", "消费者洞察", "NCA 2026 录用"]
+  },
+  {
+    title: "谁来定义话外之意？生成式 AI 介入下的人际沟通与意义解读",
+    meta: "第一作者｜会议论文待投稿",
+    date: "2026.12",
+    question: "收到一条拿不准对方用意的消息时，人们为什么会先问 AI？",
+    method: "通过 22 场半结构化深度访谈，结合主题分析法，研究用户何时求助于对话式 AI、如何在提示词中交代人际关系与对话背景，以及如何判断和采纳 AI 的解读。",
+    result: "受访者会选择性地向 AI 描述情境，再结合自己对双方关系的了解判断回答是否可信。即使仍不确定对方的真实意图，一些用户也能从 AI 的回答中获得情绪支持，想好下一步如何回应。",
+    tags: ["生成式 AI", "用户研究", "人机交互", "深度访谈", "定性分析"]
+  }
+];
+
 export default function App() {
-  const [photos, setPhotos] = React.useState([
-    "https://s41.ax1x.com/2026/05/04/peHie7d.jpg",
-    "https://s41.ax1x.com/2026/05/04/peHFPEj.jpg",
-    "https://s41.ax1x.com/2026/05/04/peHiyB4.jpg"
-  ]);
+  const [photos, setPhotos] = React.useState(["1", "2", "3"]);
+  const [failed, setFailed] = React.useState<string[]>([]);
+  const visiblePhotos = photos.filter(id => !failed.includes(id));
 
   const rotateStack = () => {
     setPhotos((prev) => {
-      const [first, ...rest] = prev;
-      return [...rest, first];
+      const first = visiblePhotos[0];
+      return first ? [...prev.filter(id => id !== first), first] : prev;
     });
   };
 
@@ -75,8 +102,8 @@ export default function App() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-5xl md:text-7xl font-serif leading-tight">
-                专注内容运营<br />
-                <span className="text-brand-primary italic">数据分析</span>传播
+                保持好奇<br />
+                <span className="text-brand-primary italic">让洞察发生</span>
               </h1>
             </motion.div>
             <motion.p 
@@ -85,7 +112,8 @@ export default function App() {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="text-lg text-stone-600 leading-relaxed max-w-2xl"
             >
-              我是汤新桐，目前就读于北师香港浸会大学（BNBU）媒体与传播学专业。我热衷于挖掘数据背后的故事，并通过跨平台、国际化的叙事技巧将专业内容转化为能够触达大众的精彩表达。基于对传播机制的理解，我渴望在公关与战略传播方向进一步深耕，将严谨的实证分析转化为精准的品牌沟通策略。
+              我是汤新桐，目前就读于北师香港浸会大学（BNBU）媒体与传播学专业。我对人工智能与数字媒体的交汇充满热情，乐于探索新技术如何拓展内容创作、信息分析与沟通的可能性。
+              <span className="block mt-4">从海外市场的用户行为到数字平台的传播机制，我习惯从数据中发现问题，在不同文化与消费语境中理解用户需求。我享受将复杂的信息转化为清晰的洞察，并通过创意与实践，让想法产生实际价值。</span>
             </motion.p>
             <motion.div 
               initial={{ opacity: 0 }}
@@ -104,8 +132,9 @@ export default function App() {
             </motion.div>
           </div>
           <div className="md:col-span-4 flex justify-center h-[360px] relative items-center">
-            <div className="relative w-full max-w-[240px] aspect-[3/4] cursor-pointer" onClick={rotateStack}>
-              {photos.map((src, index) => (
+            <button type="button" aria-label="切换个人照片" disabled={visiblePhotos.length < 2} className="relative w-full max-w-[240px] aspect-[3/4] cursor-pointer" onClick={rotateStack}>
+              {!visiblePhotos.length && <span className="text-4xl text-brand-primary">汤新桐</span>}
+              {visiblePhotos.map((src, index) => (
                 <motion.div
                   key={src}
                   initial={false}
@@ -119,21 +148,18 @@ export default function App() {
                   className="absolute inset-0 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-stone-200 transition-all duration-500"
                 >
                   <img 
-                    src={src} 
-                    alt={`Life ${index}`} 
+                    src={`./photos/${src}.webp`}
+                    alt={`汤新桐的生活照 ${src}`}
                     className="object-cover w-full h-full"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      // 如果图片加载失败，显示一个占位背景
-                      (e.target as HTMLImageElement).src = "https://via.placeholder.com/400x600?text=Invalid+Link";
-                    }}
+                    onError={() => setFailed(ids => [...ids, src])}
+
                   />
                 </motion.div>
               ))}
               <div className="absolute -bottom-10 left-0 right-0 text-center text-xs text-stone-400 font-mono italic">
-                点击照片可以切换下一张 →
+                {visiblePhotos.length > 1 && "点击照片可以切换下一张 →"}
               </div>
-            </div>
+            </button>
           </div>
         </section>
 
@@ -166,6 +192,17 @@ export default function App() {
           <SectionHeading icon={Briefcase}>实习经历</SectionHeading>
           <div className="space-y-12">
             {[
+              {
+                company: "深圳传音控股股份有限公司",
+                role: "海外社交媒体运营实习生（MovieBox）",
+                date: "2026.06 - 2026.09",
+                points: [
+                  "负责 MovieBox 在东南亚、中东及非洲市场的短视频运营，结合平台推荐机制与用户偏好优化选题和剪辑，TikTok、Instagram 和 Facebook 跨平台预估播放量达 200 万次。",
+                  "分析印度尼西亚、菲律宾及伊拉克用户的观影习惯与内容偏好，将不同市场的需求差异转化为本地化选题和分发策略。",
+                  "参与 TikTok、Instagram、Facebook 及 YouTube 跨平台 UGC 活动策划与执行，优化创意素材分发和本地化运营流程，促进用户参与和社区留存。"
+                ],
+                tags: ["海外市场洞察", "用户行为分析", "内容本地化", "跨平台运营"]
+              },
               {
                 company: "南方国际传播中心",
                 role: "编辑部（IP Guangdong 频道）实习生",
@@ -206,6 +243,7 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
+                {exp.tags && <Tags items={exp.tags} />}
               </motion.div>
             ))}
           </div>
@@ -214,6 +252,18 @@ export default function App() {
         {/* Projects */}
         <section id="projects" className="space-y-8">
           <SectionHeading icon={Award}>项目经历</SectionHeading>
+          {papers.map(paper => (
+            <motion.article key={paper.title} {...fadeIn} className="mb-6 rounded-[2.5rem] border border-stone-200 bg-white p-7 md:p-12">
+              <div className="flex flex-wrap justify-between gap-2 text-sm text-brand-primary">
+                <strong>{paper.meta}</strong><span>{paper.date}</span>
+              </div>
+              <h3 className="mt-4 text-2xl md:text-3xl leading-snug font-bold">{paper.title}</h3>
+              <p className="mt-6 text-lg font-medium">{paper.question}</p>
+              <p className="mt-3 leading-relaxed text-stone-600">{paper.method}</p>
+              <p className="mt-3 leading-relaxed text-stone-600">{paper.result}</p>
+              <Tags items={paper.tags} />
+            </motion.article>
+          ))}
           <motion.div 
             {...fadeIn}
             className="group relative bg-[#1c1917] text-white p-8 md:p-12 rounded-[2.5rem] overflow-hidden"
@@ -227,7 +277,7 @@ export default function App() {
                 <Award className="w-12 h-12 text-brand-primary opacity-50" />
               </div>
               <p className="text-stone-400 max-w-2xl leading-relaxed">
-                针对城乡文化资源不平衡现象，通过手提采集、清洗 20+ 重点城市统计数据，完成可视化作品。我独立完成了前端 HTML 代码编写与 AI 优化页面布局，将团队设计稿转化为交互式网页。
+                围绕中国城市公共文化资源分配问题，采集、清洗并标准化 20 余座重点城市的公开统计数据，构建五维评价指标体系，揭示数字文化资源分配中的区域差异。独立完成前端 HTML 开发，并借助 AI 优化页面布局，将复杂数据转化为交互式可视化新闻作品。
               </p>
               <div className="flex flex-wrap gap-4 pt-4 items-center">
                 <span className="flex items-center gap-2 text-sm bg-white/10 px-4 py-2 rounded-full">
@@ -258,27 +308,20 @@ export default function App() {
           <motion.div {...fadeIn}>
             <SectionHeading icon={Layout}>技能 & 专长</SectionHeading>
             <div className="space-y-6">
-              <div>
-                <h4 className="text-sm font-mono text-stone-400 mb-4 tracking-widest">软件技能</h4>
-                <div className="grid grid-cols-2 gap-y-4">
-                  <div className="flex items-center gap-3">
-                    <Video className="w-4 h-4 text-brand-primary" />
-                    <span className="text-stone-700">PR / 达芬奇</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Video className="w-4 h-4 text-brand-primary" />
-                    <span className="text-stone-700">剪映专业版</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Layout className="w-4 h-4 text-brand-primary" />
-                    <span className="text-stone-700">Canva / 秀米</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Code className="w-4 h-4 text-brand-primary" />
-                    <span className="text-stone-700">HTML / CSS 基础</span>
+              {[
+                { icon: ChartColumn, label: "数据分析", tools: "SPSS、PROCESS、Power BI" },
+                { icon: Sparkles, label: "AI 应用", tools: "AI 辅助内容创作、AI 辅助网页开发" },
+                { icon: Video, label: "视觉与内容制作", tools: "Premiere Pro、DaVinci Resolve、剪映专业版、Canva、秀米" },
+                { icon: Code, label: "前端开发", tools: "HTML、CSS 基础" }
+              ].map(({ icon: Icon, label, tools }) => (
+                <div key={label} className="flex gap-4">
+                  <Icon className="mt-1 shrink-0 text-brand-primary" size={20} />
+                  <div>
+                    <h4 className="font-bold">{label}</h4>
+                    <p className="mt-1 text-stone-600">{tools}</p>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </motion.div>
 
