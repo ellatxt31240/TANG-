@@ -169,7 +169,7 @@ export default function App() {
           <motion.div {...fadeIn} className="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
-                <h3 className="text-xl font-bold text-stone-800">北师香港浸会大学 (BNU-HKBU UIC)</h3>
+                <h3 className="text-xl font-bold text-stone-800">北师香港浸会大学（BNBU）</h3>
                 <p className="text-stone-500 mt-1">媒体与传播学 · 2023.09 - 2027.06 (在读)</p>
               </div>
               <div className="text-right">
